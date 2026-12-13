@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHARDWARDENS — Turn-Based Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">&#9670;</span>
+      <span class="brand-name">SHARDWARDENS</span>
+      <span class="brand-sub">defend the last light of the Ember Shards</span>
+    </div>
+    <div class="top-stats">
+      <span id="map-name">Map 1 — Meadow Crossing</span>
+      <span id="round-label">Round 1</span>
+      <span id="objective">Defeat all Ashen — 5 remain</span>
+      <button id="btn-mute" title="Toggle sound">Sound: on</button>
+    </div>
+  </header>
+
+  <div id="turnbar-wrap">
+    <span class="turnbar-label">TURN ORDER</span>
+    <div id="turnbar"></div>
+    <span id="phase-label" class="phase-player">YOUR TURN</span>
+  </div>
+
+  <main id="board-area">
+    <div id="canvas-wrap">
+      <canvas id="game" width="672" height="504"></canvas>
+      <div id="banner" class="hidden"></div>
+    </div>
+    <aside id="side">
+      <section id="unit-panel">
+        <h2 id="panel-title">Select a Warden</h2>
+        <div id="panel-body">
+          <p class="hint">Click a Warden to see its moves. Blue tiles are moves, red tiles are attacks. Click a highlighted tile to move, click an enemy in range to attack.</p>
+        </div>
+      </section>
+      <section id="preview-panel" class="hidden">
+        <h2>Attack Preview</h2>
+        <div id="preview-body"></div>
+      </section>
+      <div id="actions">
+        <button id="btn-ability" disabled>Ability</button>
+        <button id="btn-end">End Turn (Space)</button>
+      </div>
+      <section id="log-wrap">
+        <h2>Battle Log</h2>
+        <div id="log"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="helpbar">
+    <span><b>Mouse:</b> click unit &middot; click tile to move &middot; click enemy to attack</span>
+    <span><b>Keys:</b> WASD / arrows move cursor &middot; Enter select &middot; Esc cancel &middot; Tab next unit &middot; Space end turn</span>
+    <span><b>Terrain:</b> Grove +1 def &middot; High Ground +1 dmg &middot; Ember burns &middot; Rubble &amp; water block</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
